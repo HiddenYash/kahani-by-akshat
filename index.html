@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>वह अंतिम कविता — एक अधूरी प्रेमकथा | लेखक - अक्षत सिंह</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Expressive Hindi Literature & Poetry -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@300;400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif-hindi': ['"Noto Serif Devanagari"', 'serif'],
+                        'tiro': ['"Tiro Devanagari Hindi"', 'serif'],
+                        'display': ['"Rozha One"', 'serif'],
+                    },
+                    colors: {
+                        midnight: {
+                            950: '#05070f',
+                            900: '#090d1c',
+                            800: '#10162f',
+                            700: '#192244',
+                        },
+                        parchment: '#e8e2d5',
+                        gold: {
+                            soft: '#e2c285',
+                            glow: '#f3d8a3',
+                            muted: '#a38958',
+                        },
+                        rose: {
+                            mist: '#d4a3a8',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.45' },
+                            '50%': { opacity: '0.85' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Midnight Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05070f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(226, 194, 133, 0.25);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(226, 194, 133, 0.5);
+        }
+
+        body {
+            background-color: #060914;
+            color: #e8e2d5;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Starry Canvas */
+        #midnight-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Subtle Moon Halo */
+        .moon-halo {
+            background: radial-gradient(circle, rgba(243, 216, 163, 0.14) 0%, rgba(168, 185, 255, 0.05) 45%, rgba(6, 9, 20, 0) 72%);
+        }
+
+        /* Glassmorphism Poetry Cards */
+        .shayari-card {
+            background: linear-gradient(145deg, rgba(19, 26, 51, 0.65) 0%, rgba(10, 14, 28, 0.82) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 194, 133, 0.22);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .shayari-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(226, 194, 133, 0.48);
+            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.75), 0 0 25px rgba(226, 194, 133, 0.08);
+        }
+
+        /* Vintage Midnight Diary Sheet */
+        .diary-sheet {
+            background: linear-gradient(180deg, rgba(24, 22, 34, 0.85) 0%, rgba(15, 14, 24, 0.92) 100%);
+            border-left: 3px solid #e2c285;
+            border-top: 1px solid rgba(226, 194, 133, 0.18);
+            border-right: 1px solid rgba(226, 194, 133, 0.12);
+            border-bottom: 1px solid rgba(226, 194, 133, 0.18);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        /* Ruled notebook lines subtle overlay */
+        .diary-lines {
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 2.15rem,
+                rgba(226, 194, 133, 0.06) 2.2rem
+            );
+        }
+
+        /* Final Poem Special Sanctuary */
+        .final-poem-sanctuary {
+            background: radial-gradient(ellipse at top, rgba(35, 29, 54, 0.75) 0%, rgba(10, 12, 24, 0.92) 100%);
+            border: 1px solid rgba(212, 163, 168, 0.3);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(212, 163, 168, 0.07);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal-block {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Focus Mode dimming */
+        body.focus-mode .story-para {
+            opacity: 0.38;
+            transition: opacity 0.4s ease;
+        }
+        body.focus-mode .story-para:hover {
+            opacity: 1;
+        }
+        body.focus-mode .shayari-card,
+        body.focus-mode .diary-sheet,
+        body.focus-mode .final-poem-sanctuary {
+            opacity: 1 !important;
+        }
+
+        /* Ornamental Divider */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2.75rem 0;
+            opacity: 0.65;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            max-width: 110px;
+            background: linear-gradient(90deg, transparent, rgba(226, 194, 133, 0.5), transparent);
+        }
+    </style>
+</head>
+<body class="font-serif-hindi antialiased selection:bg-amber-400/20 selection:text-amber-200">
+
+    <!-- Starry Night & Drifting Fireflies Canvas -->
+    <canvas id="midnight-canvas"></canvas>
+
+    <!-- Top Reading Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 z-50 bg-slate-900/70">
+        <div id="reading-progress" class="h-full w-0 bg-gradient-to-r from-amber-500/70 via-amber-200 to-rose-300 shadow-[0_0_12px_rgba(243,216,163,0.8)] transition-all duration-150"></div>
+    </div>
+
+    <!-- Floating Midnight Controls Toolbar -->
+    <nav aria-label="पढ़ने के उपकरण" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 flex items-center gap-2 bg-midnight-900/80 backdrop-blur-md border border-amber-200/15 px-3 py-2 rounded-full shadow-2xl">
+        <!-- Ambient Soundscape Toggle -->
+        <button id="audio-toggle" onclick="toggleMidnightAudio()" title="आधी रात का सुकून भरा संगीत (शुरू/बंद)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm text-amber-100/85 hover:text-amber-200 hover:bg-amber-200/10 transition-all cursor-pointer">
+            <span id="audio-icon" class="text-base">🌙</span>
+            <span id="audio-label" class="hidden sm:inline font-tiro">रात की धुन</span>
+        </button>
+
+        <span class="h-4 w-[1px] bg-amber-200/15"></span>
+
+        <!-- Focus Mode (Highlight Poetry) -->
+        <button id="focus-toggle" onclick="toggleFocusMode()" title="केवल शायरी और डायरी पर ध्यान केंद्रित करें" class="px-2.5 py-1.5 rounded-full text-xs sm:text-sm text-amber-100/80 hover:text-amber-200 hover:bg-amber-200/10 transition-all cursor-pointer font-tiro">
+            ✨ शायरी मोड
+        </button>
+
+        <span class="h-4 w-[1px] bg-amber-200/15"></span>
+
+        <!-- Font Size Controls -->
+        <div class="flex items-center gap-1">
+            <button onclick="adjustFontSize(-1)" title="अक्षर छोटे करें" class="w-7 h-7 flex items-center justify-center rounded-full text-xs text-amber-100/80 hover:bg-amber-200/15 transition-colors cursor-pointer">अ-</button>
+            <button onclick="adjustFontSize(1)" title="अक्षर बड़े करें" class="w-7 h-7 flex items-center justify-center rounded-full text-sm font-semibold text-amber-100/80 hover:bg-amber-200/15 transition-colors cursor-pointer">अ+</button>
+        </div>
+    </nav>
+
+    <!-- Custom Toast Notification (Never using alert()) -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-midnight-800/95 border border-amber-300/35 text-amber-100 px-5 py-2.5 rounded-full shadow-2xl backdrop-blur-md text-sm font-tiro flex items-center gap-2">
+            <span>✒️</span>
+            <span id="toast-message">पंक्तियाँ कॉपी कर ली गई हैं</span>
+        </div>
+    </div>
+
+    <!-- Ambient Moon Glow Backdrop -->
+    <div class="fixed -top-32 -left-32 w-[500px] h-[500px] rounded-full moon-halo pointer-events-none z-0 animate-pulse-glow"></div>
+    <div class="fixed bottom-0 right-0 w-[600px] h-[600px] rounded-full moon-halo pointer-events-none z-0 opacity-60"></div>
+
+    <!-- Main Literary Container -->
+    <main class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 pt-20 pb-28">
+
+        <!-- Hero Header Section -->
+        <header class="text-center mb-16 sm:mb-20 pt-6 reveal-block visible">
+            <!-- Crescent Moon & Feather SVG Emblem -->
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-200/5 border border-amber-200/20 mb-6 animate-float-slow shadow-[0_0_30px_rgba(243,216,163,0.12)]">
+                <svg class="w-8 h-8 text-amber-200/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    <path d="M19 3v4"/>
+                    <path d="M21 5h-4"/>
+                </svg>
+            </div>
+
+            <p class="font-tiro text-amber-200/75 tracking-widest text-xs sm:text-sm uppercase mb-3">
+                आधी रात की खामोशी और एक अधूरी दास्तान
+            </p>
+
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-parchment to-amber-200/80 leading-tight mb-5 drop-shadow-sm">
+                वह अंतिम कविता
+            </h1>
+
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-1.5 rounded-full bg-white/[0.03] border border-amber-200/15 text-amber-200/90 font-tiro text-sm sm:text-base">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300/80"></span>
+                <span>लेखक - अक्षत सिंह</span>
+                <span class="text-amber-200/30">|</span>
+                <a href="https://www.instagram.com/akshat_singh_______/" target="_blank" rel="noopener noreferrer" title="Instagram पर जुड़ें" class="inline-flex items-center gap-1.5 text-amber-200/80 hover:text-amber-100 transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                    </svg>
+                    <span class="text-xs sm:text-sm">@akshat_singh_______</span>
+                </a>
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300/80"></span>
+            </div>
+
+            <!-- Subtle Reading Time & Atmosphere Tag -->
+            <p class="mt-6 text-xs sm:text-sm text-slate-400 font-tiro italic">
+                “कुछ कहानियाँ खत्म नहीं होतीं, बस एक बंद डायरी के आख़िरी पन्ने पर ठहर जाती हैं...”
+            </p>
+        </header>
+
+        <!-- Story Body Wrapper with Dynamic Font Sizing -->
+        <article id="story-content" class="space-y-7 text-[1.12rem] sm:text-[1.22rem] leading-[2.05] text-parchment/95 font-normal">
+
+            <!-- Opening Paragraphs -->
+            <p class="story-para reveal-block first-letter:text-5xl first-letter:font-display first-letter:text-amber-200 first-letter:mr-2 first-letter:float-left first-letter:leading-none">
+                बहुत समय पहले की बात है एक लड़की थी थोड़ी नटखट थोड़ी ज़िद्दी छोटी-छोटी बातों पर हँस देने वाली और कभी-कभी बिना किसी बात के उदास हो जाने वाली उसे छोटी-छोटी चीज़ों में ख़ुशी ढूँढ़ने की आदत थी कभी किसी की कही हुई बात पर घंटों मुस्कुराती रहती तो कभी किसी की अनदेखी से पूरा दिन ख़राब कर लेती वह उन लोगों में से थी जिन्हें किसी का थोड़ा-सा अपनापन भी बहुत ख़ुश कर देता है और किसी अपने की ज़रा-सी बेरुख़ी भीतर तक तोड़ देती है
+            </p>
+
+            <p class="story-para reveal-block">
+                उसके आसपास लोग बहुत थे बातें करने वाले भी बहुत थे मगर उसके मन की बात समझने वाला शायद कोई नहीं था वह सबके सामने हँसती थी सबसे हँसकर मिलती थी मगर कभी-कभी रात के सन्नाटे में न जाने कितनी बातें सोचती रहती थी उसे भी किसी ऐसे इंसान की चाह थी जिसके सामने उसे अपने मन की बात कहने से पहले शब्द न ढूँढ़ने पड़ें। कोई ऐसा जिसके सामने वह अपनी कमज़ोरियाँ छिपाने के बजाय उन्हें स्वीकार कर सके। कोई ऐसा जिसके साथ उसे हर बार यह डर न रहे कि आज कुछ कह दिया तो कल वही बात उसके विरुद्ध इस्तेमाल होगी
+            </p>
+
+            <p class="story-para reveal-block">
+                उसे बहुत बड़ी बड़ी ख़्वाहिशें नहीं थीं वह तो बस इतना चाहती थी कि कोई उसे भी उतनी ही अहमियत दे जितनी वह दूसरों को देती है कोई उसकी कही हुई छोटी सी बात भी याद रखे कभी बिना वजह उसका हाल पूछ ले कभी उसके उदास होने पर उसे मनाने की कोशिश करे उसे किसी ऐसे प्रेम की तलाश थी जहाँ उसे अपने होने का एहसास कराने के लिए बार बार किसी से विनती न करनी पड़े
+            </p>
+
+            <div class="ornament-divider reveal-block">
+                <span class="text-amber-200/70 text-sm">✦</span>
+            </div>
+
+            <p class="story-para reveal-block text-amber-100 font-medium text-center text-xl sm:text-2xl font-tiro py-2">
+                और फिर एक दिन उसकी मुलाक़ात एक लड़के से हुई
+            </p>
+
+            <p class="story-para reveal-block">
+                शुरुआत में सब कुछ कितना अच्छा था लड़का उससे बातें करता उसकी हर छोटी-बड़ी बात सुनता उसकी नाराज़गी को समझता और कभी कभी तो बिना उसके कुछ कहे ही उसकी उदासी पहचान लेता था वह उसे यक़ीन दिलाता था कि वह बाक़ी लोगों जैसा नहीं है वह कहता था कि चाहे कुछ भी हो जाए वह उसका साथ नहीं छोड़ेगा
+                <br class="mb-3">
+                लड़की को उसकी बातें अच्छी लगती थीं शायद इसलिए नहीं कि वे बहुत सुंदर थीं बल्कि इसलिए कि पहली बार उसे लगा था कि कोई उसकी बातों के पीछे छिपे भावों को भी समझना चाहता है
+            </p>
+
+            <p class="story-para reveal-block">
+                वह धीरे धीरे उसके क़रीब आती गई पहले दिन में एक बार बात होती थी फिर कई बार होने लगी फिर ऐसा समय आया जब बिना बात किए दिन अधूरा लगने लगा अब उसे कोई अच्छी बात होती तो सबसे पहले उसी का ख़याल आता और कोई दुःख होता तो भी उसी से कहने का मन करता
+                <br class="mb-3">
+                उसने कब उसे अपनी आदत बना लिया उसे स्वयं भी पता नहीं चला बस इतना जानती थी कि अब उसके दिन की शुरुआत और रात का आख़िरी ख़याल उसी के नाम होने लगा था
+            </p>
+
+            <!-- Shayari Card 1 -->
+            <section class="shayari-card reveal-block rounded-2xl p-6 sm:p-9 my-10 relative group">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs sm:text-sm font-tiro text-amber-200/80 tracking-wide">तब किसीने लिखा की :</span>
+                    <button onclick="copyShayari(this)" class="opacity-75 hover:opacity-100 text-xs font-tiro text-amber-200/80 bg-amber-200/10 hover:bg-amber-200/20 px-3 py-1 rounded-full transition-all cursor-pointer">
+                        कॉपी करें
+                    </button>
+                </div>
+                <blockquote class="shayari-text font-tiro text-center text-xl sm:text-2xl leading-[2.1] text-amber-100/95 space-y-1">
+                    <p>वह उसके लफ़्ज़ों में सुकून ढूँढ़ती रही</p>
+                    <p>उसकी हर बात को सच मानती रही</p>
+                    <p>जिसे कभी खोने से डरती थी वह</p>
+                    <p>उसी को अपना पूरा जहाँ मानती रही</p>
+                </blockquote>
+            </section>
+
+            <p class="story-para reveal-block">
+                लड़के ने भी उसे बहुत से सपने दिखाए थे साथ रहने के हर परिस्थिति में एक दूसरे को समझने के कभी एक दूसरे से मुँह न मोड़ने के लड़की ने उन सपनों को केवल सुना नहीं था उन पर यक़ीन भी किया था उसने अपने आने वाले कल में उसके लिए जगह बना ली थी
+            </p>
+
+            <p class="story-para reveal-block">
+                उसे लगता था कि अब चाहे कितनी भी कठिनाइयाँ आ जाएँ कम से कम एक इंसान तो ऐसा है जो उसका हाथ नहीं छोड़ेगा
+            </p>
+
+            <p class="story-para reveal-block italic text-amber-100/90 border-l-2 border-amber-300/40 pl-4 py-1">
+                मगर शायद वह यह भूल गई थी कि किसी के वादों पर यक़ीन कर लेना और किसी के स्वभाव को समझ लेना दोनों अलग-अलग बातें होती हैं
+            </p>
+
+            <div class="ornament-divider reveal-block">
+                <span class="text-amber-200/70 text-sm">✧</span>
+            </div>
+
+            <p class="story-para reveal-block">
+                वक़्त बीतता गया और धीरे धीरे लड़के का व्यवहार बदलने लगा पहले जो घंटों बातें करता था अब उसे कुछ मिनट देना भी कठिन समझने लगा पहले उसकी छोटी सी नाराज़गी उसे परेशान कर देती थी अब उसकी आँखों में आए आँसू भी उसे रोक नहीं पाते थे
+            </p>
+
+            <p class="story-para reveal-block">
+                लड़की ने पहले तो इस बदलाव को समझने की कोशिश की उसने सोचा शायद कोई परेशानी होगी शायद काम का दबाव होगा शायद कुछ ऐसा होगा जो वह बता नहीं पा रहा उसने स्वयं को समझाया कि हर दिन पहले जैसा नहीं होता कभी-कभी संबंधों में भी उतार-चढ़ाव आते हैं
+            </p>
+
+            <p class="story-para reveal-block font-tiro text-rose-200/90 text-xl">
+                मगर बात केवल व्यस्तता की नहीं थी
+            </p>
+
+            <p class="story-para reveal-block">
+                बात यह थी कि अब उसे उसके होने से उतनी प्रसन्नता नहीं होती थी जितनी कभी हुआ करती थी उसकी बातें अब उसे परेशान करने लगी थीं उसके प्रश्न उसे शिकायत लगने लगे थे और उसकी भावनाएँ उसे अनावश्यक प्रतीत होने लगी थीं
+            </p>
+
+            <p class="story-para reveal-block">
+                लड़की ने कई बार उससे पूछा कि आख़िर बदल क्या गया है उसने कई बार कहा कि उसे पहले जैसा अपनापन चाहिए पहले जैसा समय चाहिए पहले जैसी छोटी-छोटी परवाह चाहिए
+            </p>
+
+            <p class="story-para reveal-block">
+                मगर हर बार उसे यही सुनने को मिलता कि वह बहुत सोचती है छोटी-छोटी बातों को बड़ा बना देती है और हर बात पर विवाद करने लगती है
+            </p>
+
+            <div class="story-para reveal-block bg-white/[0.02] border border-white/5 rounded-2xl p-6 space-y-2 text-amber-100/90 font-tiro">
+                <p>अब वह स्वयं से ही प्रश्न करने लगी थी कि क्या सचमुच वह इतनी कठिन हो गई है?</p>
+                <p>क्या किसी से उसका समय माँगना ग़लत है?</p>
+                <p>क्या किसी के बदल जाने पर उसका दुःखी होना भी उसकी ही भूल है?</p>
+            </div>
+
+            <p class="story-para reveal-block">
+                वह उस लड़के को खोने के भय में स्वयं को ही ग़लत मानने लगी थी
+            </p>
+
+            <!-- Shayari Card 2 -->
+            <section class="shayari-card reveal-block rounded-2xl p-6 sm:p-9 my-10 relative">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs sm:text-sm font-tiro text-amber-200/80 tracking-wide">(तब किसी ने लिखा था की: )</span>
+                    <button onclick="copyShayari(this)" class="opacity-75 hover:opacity-100 text-xs font-tiro text-amber-200/80 bg-amber-200/10 hover:bg-amber-200/20 px-3 py-1 rounded-full transition-all cursor-pointer">
+                        कॉपी करें
+                    </button>
+                </div>
+                <blockquote class="shayari-text font-tiro text-center text-xl sm:text-2xl leading-[2.1] text-amber-100/95 space-y-1">
+                    <p>जिसे कभी उसकी ख़ामोशी भी सुनाई देती थी</p>
+                    <p>अब उसे उसकी सिसकियाँ भी शोर लगती थीं</p>
+                    <p>वह हर बार अपना दुःख समझाती रही</p>
+                    <p>और उसे हर बार उसकी बातें ग़ुरूर लगती थीं</p>
+                </blockquote>
+            </section>
+
+            <p class="story-para reveal-block">
+                धीरे धीरे उनके बीच छोटी-छोटी बातों पर विवाद होने लगे लड़का अपनी बात पर अड़ा रहता और लड़की उसे समझाने में लगी रहती उसे इस बात से कोई अंतर नहीं पड़ता था कि माफ़ी पहले कौन माँगेगा कौन झुकेगा और किसकी बात सही निकलेगी वह तो बस चाहती थी कि बात वहीं समाप्त हो जाए और दोनों फिर पहले की तरह बात करने लगें
+            </p>
+
+            <p class="story-para reveal-block">
+                लेकिन लड़के के लिए बात समाप्त करना इतना सरल नहीं था उसे अपनी बात मनवानी थी उसे यह स्वीकार करना कठिन लगता था कि कभी उससे भी भूल हो सकती है वह अपनी ग़लती मानने के बजाय लड़की की कमियाँ गिनाने लगता
+            </p>
+
+            <p class="story-para reveal-block font-tiro text-amber-200 text-xl">
+                और लड़की?
+            </p>
+
+            <p class="story-para reveal-block">
+                वह हर बार अपने मन को समझा लेती
+            </p>
+
+            <p class="story-para reveal-block">
+                कभी सोचती कि चलो, इस बार मैं ही बात कर लेती हूँ। कभी सोचती कि रहने दो, उसे भी तो बुरा लगा होगा। कभी अपनी नाराज़गी भूलकर उससे ऐसे बात करने लगती जैसे कुछ हुआ ही न हो
+            </p>
+
+            <p class="story-para reveal-block">
+                उसे यह भी नहीं पता था कि वह हर बार संबंध को बचा नहीं रही थी, बल्कि धीरे-धीरे अपने ही आत्मसम्मान को पीछे छोड़ती जा रही थी
+            </p>
+
+            <p class="story-para reveal-block">
+                वह नहीं चाहती थी कि दोनों में से कोई एक जीते वह तो चाहती थी कि उनका रिश्ता हारने से बच जाए
+            </p>
+
+            <!-- Shayari Card 3 -->
+            <section class="shayari-card reveal-block rounded-2xl p-6 sm:p-9 my-10 relative">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs sm:text-sm font-tiro text-amber-200/80 tracking-wide">(तब किसीने लिखा था की: )</span>
+                    <button onclick="copyShayari(this)" class="opacity-75 hover:opacity-100 text-xs font-tiro text-amber-200/80 bg-amber-200/10 hover:bg-amber-200/20 px-3 py-1 rounded-full transition-all cursor-pointer">
+                        कॉपी करें
+                    </button>
+                </div>
+                <blockquote class="shayari-text font-tiro text-center text-xl sm:text-2xl leading-[2.1] text-amber-100/95 space-y-1">
+                    <p>उसे जीतने की चाह नहीं थी</p>
+                    <p>बस रिश्ता हार जाए, यह गवारा नहीं था</p>
+                    <p>वह झुकती रही उसे अपना बनाने को</p>
+                    <p>उसे झुकना शायद कभी स्वीकार नहीं था</p>
+                </blockquote>
+            </section>
+
+            <p class="story-para reveal-block">
+                एक दिन दोनों के बीच फिर से लड़ाई हुई इस बार लड़की ने बहुत समझाने की कोशिश की उसने कहा कि वह थक चुकी है हर बार अपनी भावनाओं को सिद्ध करते-करते वह अब किसी से यह नहीं पूछना चाहती कि क्या उसे उसकी परवाह है वह बस चाहती है कि उसे अपने होने का एहसास स्वयं मिले
+            </p>
+
+            <p class="story-para reveal-block">
+                उसने लड़के से कहा कि अगर कोई बात बुरी लगी है तो बता दे यदि उससे कोई भूल हुई है तो समझा दे मगर इस तरह चुप रहकर उसे स्वयं से लड़ने के लिए अकेला न छोड़े
+            </p>
+
+            <p class="story-para reveal-block">
+                लड़के ने फिर भी अपनी बात को ही सर्वोपरि रखा
+            </p>
+
+            <p class="story-para reveal-block">
+                उसके लिए एक बार क्षमा माँग लेना कठिन था मगर लड़की के लिए बार-बार टूटकर भी उसी से प्रेम करना कितना कठिन होता होगा यह उसने कभी जानने की कोशिश नहीं की
+            </p>
+
+            <p class="story-para reveal-block">
+                उस रात लड़की ने बहुत देर तक उसके पुराने मेसेज पढ़े वह देखती रही कि कभी यही लड़का उसे मनाने के लिए कितनी बातें किया करता था कभी यही लड़का उसके बिना रहने की कल्पना से भी घबरा जाता था कभी यही लड़का उसे कहता था कि वह कभी उसे रोने नहीं देगा
+            </p>
+
+            <p class="story-para reveal-block italic text-rose-200/85">
+                और आज वही लड़का उसकी आँखों में आँसू छोड़कर आराम से सो सकता था
+            </p>
+
+            <p class="story-para reveal-block">
+                उसे समझ नहीं आ रहा था कि आख़िर वह किसे याद करे उस लड़के को जो कभी उसे इतना चाहता था या उस लड़के को जो अब उसके होने और न होने में कोई अंतर नहीं समझता था
+            </p>
+
+            <!-- Shayari Card 4 -->
+            <section class="shayari-card reveal-block rounded-2xl p-6 sm:p-9 my-10 relative">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs sm:text-sm font-tiro text-amber-200/80 tracking-wide">(तब फिर किसी ने लिखा की: )</span>
+                    <button onclick="copyShayari(this)" class="opacity-75 hover:opacity-100 text-xs font-tiro text-amber-200/80 bg-amber-200/10 hover:bg-amber-200/20 px-3 py-1 rounded-full transition-all cursor-pointer">
+                        कॉपी करें
+                    </button>
+                </div>
+                <blockquote class="shayari-text font-tiro text-center text-xl sm:text-2xl leading-[2.1] text-amber-100/95 space-y-1">
+                    <p>वह पुराने संदेशों में कल ढूँढ़ती रही</p>
+                    <p>बिखरे हुए ख़्वाबों में अपना पल ढूँढ़ती रही</p>
+                    <p>जिसने कभी कहा था कि छोड़ूँगा नहीं तुझे</p>
+                    <p>उसी के भीतर अपना कल ढूँढ़ती रही</p>
+                </blockquote>
+            </section>
+
+            <p class="story-para reveal-block">
+                उसने उस रात उसे कोई मेसेज नहीं भेजा
+            </p>
+
+            <p class="story-para reveal-block">
+                वह बस यह देखना चाहती थी कि क्या इस बार लड़का स्वयं उसे मनाने आएगा क्या कभी उसे भी उसकी कमी महसूस होगी? क्या उसे भी कभी लगेगा कि किसी अपने को इस तरह नाराज़ छोड़ देना ठीक नहीं?
+            </p>
+
+            <p class="story-para reveal-block font-medium text-amber-100">
+                मगर सुबह हुई दिन बीता और फिर रात हो गई कोई मेसेज नहीं आया।
+            </p>
+
+            <p class="story-para reveal-block">
+                वह बार-बार अपना फ़ोन देखती रही कभी उसे लगता कि शायद वह लिख रहा होगा कभी लगता कि शायद वह भी उसकी प्रतीक्षा कर रहा होगा मगर धीरे-धीरे उसे यह समझ आने लगा कि जिस प्रतीक्षा में वह बैठी है, संभव है सामने वाले को उसके होने का भी स्मरण न हो
+            </p>
+
+            <p class="story-para reveal-block">
+                उसने कई बार खुद मेसेज लिखने का विचार किया कई बार कुछ शब्द लिखे भी, मगर फिर मिटा दिए
+            </p>
+
+            <p class="story-para reveal-block">
+                अब उसे डर लगने लगा था कि कहीं फिर वही न हो वह अपनी सारी बातें कह दे और सामने से फिर कुछ ऐसे शब्द मिलें जो उसके मन को और अधिक चोट पहुँचा दें
+            </p>
+
+            <p class="story-para reveal-block">
+                उसके भीतर बहुत कुछ था मगर अब वह सब कहने की शक्ति खोती जा रही थी
+            </p>
+
+            <!-- Shayari Card 5 -->
+            <section class="shayari-card reveal-block rounded-2xl p-6 sm:p-9 my-10 relative">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs sm:text-sm font-tiro text-amber-200/80 tracking-wide">(तब किसीने लिखा की: )</span>
+                    <button onclick="copyShayari(this)" class="opacity-75 hover:opacity-100 text-xs font-tiro text-amber-200/80 bg-amber-200/10 hover:bg-amber-200/20 px-3 py-1 rounded-full transition-all cursor-pointer">
+                        कॉपी करें
+                    </button>
+                </div>
+                <blockquote class="shayari-text font-tiro text-center text-xl sm:text-2xl leading-[2.1] text-amber-100/95 space-y-1">
+                    <p>न जाने कैसी यह दूरी दरमियाँ आ गई</p>
+                    <p>बात करते-करते कैसी ख़ामोशी छा गई</p>
+                    <p>जिसे हर बात बताने की आदत थी मुझे</p>
+                    <p>आज उसी से बात करने की हिम्मत न आ गई</p>
+                </blockquote>
+            </section>
+
+            <p class="story-para reveal-block">
+                दिन बीतते गए लड़की बाहर से पहले जैसी दिखने का प्रयास करती रही मगर भीतर कहीं बहुत कुछ बदल चुका था उसकी हँसी में अब वह बेफ़िक्री नहीं थी वह छोटी-छोटी बातों पर मुस्कुरा तो देती थी मगर उसके मन में कहीं न कहीं एक अधूरापन बना रहता था
+            </p>
+
+            <p class="story-para reveal-block">
+                कभी किसी गीत में उसका ज़िक्र सुनाई देता कभी किसी पुराने स्थान को देखकर उसकी याद आ जाती कभी किसी की कही हुई बात उसे उस लड़के की याद दिला देती
+            </p>
+
+            <p class="story-para reveal-block">
+                उसकी दोस्त उससे पूछतीं कि क्या हुआ है मगर वह हर बार बात बदल देती उसे लगता था कि कुछ दुःख ऐसे होते हैं जिन्हें बताने से वे कम नहीं होते बल्कि उन्हें दोबारा शब्दों में उतारते हुए इंसान फिर से उसी पीड़ा से गुज़रता है
+            </p>
+
+            <p class="story-para reveal-block font-tiro text-amber-200/90 pt-3">
+                कई बार वह अपनी डायरी खोलती और लिखती की —
+            </p>
+
+            <!-- Diary Entry 1 -->
+            <aside class="diary-sheet diary-lines reveal-block rounded-r-2xl p-6 sm:p-10 my-8">
+                <div class="flex items-center gap-2 text-amber-300/75 text-xs font-tiro uppercase tracking-widest mb-5">
+                    <span>📖</span>
+                    <span>डायरी के पन्नों से...</span>
+                </div>
+                <div class="font-tiro text-amber-100/95 space-y-3 text-lg sm:text-xl leading-[2.05]">
+                    <p>"तुम्हें पता है, मैंने कभी तुमसे बहुत कुछ नहीं माँगा था।</p>
+                    <p>मैं तो बस चाहती थी कि जब मैं उदास होऊँ तो तुम एक बार पूछ लो कि क्या हुआ है।</p>
+                    <p>जब मैं नाराज़ होऊँ तो तुम यह सोचने के बजाय कि पहले कौन मनाएगा, बस एक बार मुझे मना लो।</p>
+                    <p>मैंने कभी नहीं चाहा कि तुम मेरे लिए अपने अस्तित्व से समझौता करो</p>
+                    <p>मैं तो केवल इतना चाहती थी कि तुम अपने अहंकार से ऊपर उठकर एक बार हमारे संबंध को देखो</p>
+                    <p>तुम्हें क्या लगता है, मुझे अच्छा लगता था हर बार पहले आना?</p>
+                    <p>मुझे भी बुरा लगता था मुझे भी कभी-कभी तुम्हारे मनाने की इच्छा होती थी</p>
+                    <p>मुझे भी लगता था कि कोई एक बार मेरी ख़ातिर अपनी ज़िद छोड़ दे</p>
+                    <p>मगर मैं आती रही, क्योंकि मुझे तुमसे अधिक अपने उस संबंध की चिंता थी</p>
+                    <p>जिसे मैंने इतने विश्वास से सँजोया था</p>
+                    <p>और तुम जाते रहे, क्योंकि तुम्हें अपने अभिमान से अधिक कुछ दिखाई ही नहीं दिया।"</p>
+                </div>
+            </aside>
+
+            <p class="story-para reveal-block">
+                उसने डायरी बंद की और बहुत देर तक चुप बैठी रही...
+            </p>
+
+            <p class="story-para reveal-block">
+                शायद उस दिन पहली बार उसे यह समझ आया कि वह जिस प्रेम को दोनों का मानकर सँभाल रही थी उसे बचाने का प्रयास अधिकतर उसी का था
+            </p>
+
+            <!-- Major Chapter Break: वह अंतिम कविता -->
+            <div class="my-16 text-center reveal-block">
+                <div class="ornament-divider">
+                    <span class="text-rose-300/80 text-base">❦</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl text-amber-200 tracking-wide mt-4 mb-2">
+                    वह अंतिम कविता
+                </h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-amber-300/60 to-transparent mx-auto"></div>
+            </div>
+
+            <p class="story-para reveal-block">
+                कुछ समय बाद उसने अपनी डायरी के अंतिम पन्ने पर कुछ पंक्तियाँ लिखीं इस बार उसने किसी का नाम नहीं लिखा, कोई शिकायत नहीं की, कोई प्रश्न नहीं पूछा
+            </p>
+
+            <p class="story-para reveal-block font-tiro text-amber-100/90">
+                बस अपने मन की बात लिख दी...
+            </p>
+
+            <!-- Final Poem Sanctuary Card -->
+            <section class="final-poem-sanctuary reveal-block rounded-3xl p-7 sm:p-11 my-10 relative">
+                <div class="flex items-center justify-between mb-6 border-b border-rose-200/10 pb-4">
+                    <span class="text-xs sm:text-sm font-tiro text-rose-200/80 tracking-widest uppercase">अंतिम पन्ना • अनकही विदाई</span>
+                    <button onclick="copyShayari(this)" class="text-xs font-tiro text-amber-200/85 bg-amber-200/10 hover:bg-amber-200/20 px-3.5 py-1.5 rounded-full transition-all cursor-pointer">
+                        कविता कॉपी करें
+                    </button>
+                </div>
+
+                <div class="shayari-text font-tiro text-center text-xl sm:text-2xl leading-[2.15] text-amber-50 space-y-8">
+                    <!-- Stanza 1 -->
+                    <div class="space-y-1">
+                        <p>मैंने चाहा था तुझे, तूने इसे आदत समझ लिया</p>
+                        <p>मैंने अपना माना तुझे, तूने मुझे ज़रूरत समझ लिया</p>
+                        <p>मैं हर बार लौट आई तेरे दर पर इसी आस में</p>
+                        <p>तूने मेरे लौटने को मेरी फ़ितरत समझ लिया</p>
+                    </div>
+
+                    <div class="text-amber-200/40 text-sm">• • •</div>
+
+                    <!-- Stanza 2 -->
+                    <div class="space-y-1">
+                        <p>तुझे अपने अभिमान की ऊँचाइयाँ प्यारी रहीं</p>
+                        <p>मुझे तेरे साथ की छोटी-सी ख़ुशियाँ प्यारी रहीं</p>
+                        <p>तू जीतता रहा हर बार अपनी ज़िद की बाज़ी</p>
+                        <p>मगर हारती रही वो मोहब्बत, जो कभी तुझे प्यारी रही</p>
+                    </div>
+
+                    <div class="text-amber-200/40 text-sm">• • •</div>
+
+                    <!-- Stanza 3 -->
+                    <div class="space-y-1">
+                        <p>न तुझसे अब कोई शिकायत, न कोई सवाल है</p>
+                        <p>बस तेरे दिए हुए लम्हों का दिल में मलाल है</p>
+                        <p>तूने तो अपने रास्ते बड़ी आसानी से बदल लिए</p>
+                        <p>मेरे हिस्से में अब भी तेरा अधूरा ख़याल है</p>
+                    </div>
+                </div>
+            </section>
+
+            <p class="story-para reveal-block font-tiro text-amber-200/90">
+                और सबसे अंत में उसने लिखा—
+            </p>
+
+            <!-- Final Diary Quote -->
+            <aside class="diary-sheet reveal-block rounded-r-2xl p-6 sm:p-8 my-6 bg-amber-200/[0.03]">
+                <p class="font-tiro text-xl sm:text-2xl leading-[1.95] text-amber-100 italic">
+                    "मैंने तुम्हें कभी छोड़ना नहीं चाहा था मगर तुमने मुझे हर बार इतना अकेला कर दिया कि एक दिन मुझे अपने ही लिए तुम्हारा साथ छोड़ना पड़ा"
+                </p>
+            </aside>
+
+            <p class="story-para reveal-block">
+                उसने अपनी डायरी बंद कर दी...
+            </p>
+
+            <p class="story-para reveal-block">
+                उसके मन में अब भी कई स्मृतियाँ थीं कई अनकहे प्रश्न थे और कुछ ऐसे सपने थे जिन्हें वह कभी पूरा होते देखना चाहती थी मगर अब वह धीरे-धीरे यह समझ रही थी कि किसी के लौट आने की प्रतीक्षा में अपना पूरा जीवन रोक देना उचित नहीं
+            </p>
+
+            <p class="story-para reveal-block">
+                क्योंकि वह लड़की केवल किसी की प्रतीक्षा करने के लिए नहीं बनी थी उसका भी एक संसार था, अपने सपने थे, अपनी इच्छाएँ थीं और एक ऐसा जीवन था जिसे वह फिर से जीना सीख सकती थी
+            </p>
+
+            <p class="story-para reveal-block font-tiro text-amber-200/90">
+                और शायद उस कहानी का सबसे दुःखद सत्य यही था की-
+            </p>
+
+            <p class="story-para reveal-block text-xl sm:text-2xl font-tiro text-amber-100 bg-gradient-to-r from-amber-200/10 via-rose-200/5 to-transparent border-l-2 border-rose-300/60 pl-5 py-4 rounded-r-xl">
+                लड़की ने अपना प्रेम खोया था मगर लड़के ने उस इंसान को खो दिया था जो कभी उसके अहंकार से लड़ने नहीं उसके साथ जीवन बिताने आया था
+            </p>
+
+            <!-- Final Shayari Card 6 -->
+            <section class="shayari-card reveal-block rounded-2xl p-6 sm:p-9 my-12 relative">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs sm:text-sm font-tiro text-amber-200/80 tracking-wide">(तब किसी ने लिखा था की: )</span>
+                    <button onclick="copyShayari(this)" class="opacity-75 hover:opacity-100 text-xs font-tiro text-amber-200/80 bg-amber-200/10 hover:bg-amber-200/20 px-3 py-1 rounded-full transition-all cursor-pointer">
+                        कॉपी करें
+                    </button>
+                </div>
+                <blockquote class="shayari-text font-tiro text-center text-xl sm:text-2xl leading-[2.1] text-amber-100/95 space-y-1">
+                    <p>वह प्रेम को उम्रभर की दुआ समझती रही</p>
+                    <p>वह उसे अपनी ज़िद का एक हिस्सा समझता रहा</p>
+                    <p>एक अपना सब कुछ देकर भी अधूरी रह गई</p>
+                    <p>दूजा सब कुछ जीतकर भी एक प्रेमकथा हारता रहा</p>
+                </blockquote>
+            </section>
+
+        </article>
+
+        <!-- Author Signature & Midnight Footer -->
+        <footer class="mt-20 pt-10 border-t border-amber-200/15 text-center reveal-block">
+            <div class="inline-block px-7 py-5 rounded-2xl bg-midnight-900/70 border border-amber-200/20 shadow-xl">
+                <p class="font-tiro text-xs text-amber-200/60 tracking-widest uppercase mb-1">कलम और एहसास</p>
+                <p class="font-display text-2xl sm:text-3xl text-amber-200 tracking-wide">
+                    [ लेखक-अक्षत सिंह ]
+                </p>
+                <div class="mt-3 pt-3 border-t border-amber-200/10 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-tiro">
+                    <a href="https://www.instagram.com/er.akshat.singh/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-200/10 hover:bg-amber-200/20 border border-amber-200/20 text-amber-100/90 hover:text-amber-100 transition-all">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                        </svg>
+                        <span>@er.akshat.singh</span>
+                    </a>
+                    <a href="https://www.instagram.com/poeticsoulworld/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-200/10 hover:bg-amber-200/20 border border-amber-200/20 text-amber-100/90 hover:text-amber-100 transition-all">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                        </svg>
+                        <span>@poeticsoulworld</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-10 flex items-center justify-center gap-4">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-200/10 hover:bg-amber-200/20 border border-amber-200/25 text-amber-100 text-sm font-tiro transition-all cursor-pointer">
+                    <span>↑</span>
+                    <span>पुनः आरंभ से पढ़ें</span>
+                </button>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        /* ==========================================================================
+           1. STARRY MIDNIGHT SKY & DRIFTING FIREFLIES CANVAS
+           ========================================================================== */
+        const canvas = document.getElementById('midnight-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let stars = [];
+        let fireflies = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        function initParticles() {
+            stars = [];
+            fireflies = [];
+            const starCount = Math.min(Math.floor((width * height) / 9000), 160);
+            const fireflyCount = Math.min(Math.floor((width * height) / 38000), 26);
+
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.3 + 0.3,
+                    alpha: Math.random() * 0.7 + 0.2,
+                    twinkleSpeed: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1)
+                });
+            }
+
+            for (let i = 0; i < fireflyCount; i++) {
+                fireflies.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2 + 1,
+                    vx: (Math.random() - 0.5) * 0.28,
+                    vy: -Math.random() * 0.25 - 0.08,
+                    alpha: Math.random() * 0.5 + 0.15,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function animateMidnightSky() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw twinkling distant stars
+            for (let s of stars) {
+                s.alpha += s.twinkleSpeed;
+                if (s.alpha > 0.85 || s.alpha < 0.15) {
+                    s.twinkleSpeed *= -1;
+                }
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(243, 235, 215, ${s.alpha})`;
+                ctx.fill();
+            }
+
+            // Draw warm drifting golden dust motes / fireflies
+            for (let f of fireflies) {
+                f.x += f.vx + Math.sin(f.phase) * 0.12;
+                f.y += f.vy;
+                f.phase += 0.02;
+
+                if (f.y < -10) f.y = height + 10;
+                if (f.x < -10) f.x = width + 10;
+                if (f.x > width + 10) f.x = -10;
+
+                const glowAlpha = f.alpha * (0.6 + 0.4 * Math.sin(f.phase));
+                const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius * 4);
+                grad.addColorStop(0, `rgba(243, 216, 163, ${glowAlpha})`);
+                grad.addColorStop(1, 'rgba(243, 216, 163, 0)');
+
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.radius * 4, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+            }
+
+            requestAnimationFrame(animateMidnightSky);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animateMidnightSky();
+
+        /* ==========================================================================
+           2. SCROLL PROGRESS & SMOOTH REVEAL OBSERVER
+           ========================================================================== */
+        const progressBar = document.getElementById('reading-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = `${progress}%`;
+        });
+
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-block').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        /* ==========================================================================
+           3. INTERACTIVE CONTROLS: FONT SIZE, FOCUS MODE & COPY SHAYARI
+           ========================================================================== */
+        let currentFontScale = 100; // percentage
+
+        function adjustFontSize(delta) {
+            currentFontScale = Math.min(130, Math.max(85, currentFontScale + delta * 6));
+            const article = document.getElementById('story-content');
+            article.style.fontSize = `${(1.18 * currentFontScale) / 100}rem`;
+            showToast(`अक्षर का आकार: ${currentFontScale}%`);
+        }
+
+        function toggleFocusMode() {
+            document.body.classList.toggle('focus-mode');
+            const isFocus = document.body.classList.contains('focus-mode');
+            const btn = document.getElementById('focus-toggle');
+            btn.classList.toggle('bg-amber-200/20', isFocus);
+            btn.classList.toggle('text-amber-200', isFocus);
+            showToast(isFocus ? 'शायरी मोड सक्रिय — अब केवल शायरी और डायरी चमकेंगी' : 'सामान्य पठन मोड');
+        }
+
+        function copyShayari(btnElement) {
+            const card = btnElement.closest('section');
+            const textBlock = card.querySelector('.shayari-text');
+            const textToCopy = textBlock.innerText.trim() + '\n\n— लेखक: अक्षत सिंह (वह अंतिम कविता)';
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('शायरी की पंक्तियाँ कॉपी हो गईं');
+            } catch (err) {
+                showToast('कॉपी करने में असमर्थ');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toastBox.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        /* ==========================================================================
+           4. SYNTHESIZED MIDNIGHT AMBIENT SOUNDSCAPE (WEB AUDIO API)
+              Generates gentle midnight rain + soft melancholic warm pad chords
+              without external audio URLs.
+           ========================================================================== */
+        let audioCtx = null;
+        let isPlayingAudio = false;
+        let masterGain = null;
+        let chordInterval = null;
+
+        function toggleMidnightAudio() {
+            const icon = document.getElementById('audio-icon');
+            const label = document.getElementById('audio-label');
+            const btn = document.getElementById('audio-toggle');
+
+            if (!isPlayingAudio) {
+                startMidnightAmbience();
+                isPlayingAudio = true;
+                icon.textContent = '🎶';
+                label.textContent = 'धुन जारी है';
+                btn.classList.add('bg-amber-200/15', 'text-amber-200');
+                showToast('आधी रात की शांत धुन और हल्की बारिश शुरू...');
+            } else {
+                stopMidnightAmbience();
+                isPlayingAudio = false;
+                icon.textContent = '🌙';
+                label.textContent = 'रात की धुन';
+                btn.classList.remove('bg-amber-200/15', 'text-amber-200');
+                showToast('संगीत बंद किया गया');
+            }
+        }
+
+        function startMidnightAmbience() {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.28, audioCtx.currentTime + 2.5);
+            masterGain.connect(audioCtx.destination);
+
+            // 1. Soft Midnight Rain (Filtered Pink/Brown Noise)
+            const bufferSize = 2 * audioCtx.sampleRate;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            let lastOut = 0.0;
+            for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                output[i] = (lastOut + (0.02 * white)) / 1.02;
+                lastOut = output[i];
+                output[i] *= 0.6;
+            }
+
+            const rainSource = audioCtx.createBufferSource();
+            rainSource.buffer = noiseBuffer;
+            rainSource.loop = true;
+
+            const rainFilter = audioCtx.createBiquadFilter();
+            rainFilter.type = 'lowpass';
+            rainFilter.frequency.value = 650;
+
+            const rainGain = audioCtx.createGain();
+            rainGain.gain.value = 0.14;
+
+            rainSource.connect(rainFilter);
+            rainFilter.connect(rainGain);
+            rainGain.connect(masterGain);
+            rainSource.start();
+
+            // 2. Melancholic Midnight Piano/Pad Notes (D Minor 9 -> Bb Maj7 -> G Minor -> A7sus)
+            const chords = [
+                [146.83, 220.00, 261.63, 329.63], // Dm9
+                [116.54, 174.61, 220.00, 293.66], // BbMaj7
+                [98.00,  146.83, 196.00, 233.08], // Gm
+                [110.00, 164.81, 220.00, 277.18]  // A
+            ];
+            let step = 0;
+
+            function playWarmChord() {
+                if (!audioCtx || audioCtx.state === 'closed') return;
+                const now = audioCtx.currentTime;
+                const freqs = chords[step % chords.length];
+                step++;
+
+                freqs.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+                    osc.type = idx === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 520;
+
+                    noteGain.gain.setValueAtTime(0.0001, now);
+                    noteGain.gain.linearRampToValueAtTime(idx === 0 ? 0.14 : 0.06, now + 1.8);
+                    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 6.5);
+
+                    osc.connect(filter);
+                    filter.connect(noteGain);
+                    noteGain.connect(masterGain);
+
+                    osc.start(now + idx * 0.18);
+                    osc.stop(now + 6.8);
+                });
+            }
+
+            playWarmChord();
+            chordInterval = setInterval(playWarmChord, 6200);
+        }
+
+        function stopMidnightAmbience() {
+            if (chordInterval) clearInterval(chordInterval);
+            if (audioCtx && masterGain) {
+                masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.0);
+                setTimeout(() => {
+                    if (audioCtx) {
+                        audioCtx.close();
+                        audioCtx = null;
+                    }
+                }, 1100);
+            }
+        }
+    </script>
+</body>
+</html>
